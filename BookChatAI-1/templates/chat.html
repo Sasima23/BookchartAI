@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Chat - {{ book.title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ url_for('library') }}">Library</a></li>
+                <li class="breadcrumb-item active">Chat: {{ book.title }}</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-chat-dots"></i> Chat with AI about "{{ book.title }}"
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Language</label>
+                    <div class="btn-group w-100" role="group">
+                        <input type="radio" class="btn-check" name="language" id="langEn" value="English" checked>
+                        <label class="btn btn-outline-primary" for="langEn">English</label>
+                        
+                        <input type="radio" class="btn-check" name="language" id="langHi" value="Hindi">
+                        <label class="btn btn-outline-primary" for="langHi">Hindi</label>
+                        
+                        <input type="radio" class="btn-check" name="language" id="langTa" value="Tamil">
+                        <label class="btn btn-outline-primary" for="langTa">Tamil</label>
+                    </div>
+                </div>
+
+                <div id="chatMessages" class="chat-messages mb-3">
+                    <div class="text-center text-muted py-4">
+                        <i class="bi bi-chat-square-text" style="font-size: 3rem;"></i>
+                        <p>Ask me anything about this book!</p>
+                    </div>
+                </div>
+
+                <form id="chatForm">
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="messageInput" placeholder="Type your question..." required>
+                        <button type="submit" class="btn btn-primary" id="sendBtn">
+                            <i class="bi bi-send"></i> Send
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" id="bookId" value="{{ book.id }}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

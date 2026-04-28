@@ -1,0 +1,14 @@
+Flask==3.0.0
+Flask-SQLAlchemy==3.1.1
+Werkzeug==3.0.1
+openai==1.3.0
+PyPDF2==3.0.1
+ebooklib==0.18
+gTTS==2.5.0
+python-dotenv==1.0.0
+beautifulsoup4==4.14.2
+PyPDF2
+python-dotenv
+Werkzeug
+beautifulsoup4
+openai==1.3.0

@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Read - {{ book.title }}{% endblock %}
+
+{% block content %}
+<body>
+
+    <!-- Existing book content code here -->
+
+    <h3>Translate Book Text</h3>
+
+    <form id="translateForm">
+        <textarea name="text" placeholder="Enter text to translate" required></textarea>
+
+        <select name="language">
+            <option value="Tamil">Tamil</option>
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Telugu">Telugu</option>
+            <option value="Kannada">Kannada</option>
+            <option value="Malayalam">Malayalam</option>
+        </select>
+
+        <button type="submit">Translate</button>
+    </form>
+
+    <div id="translatedOutput"></div>
+
+    <script>
+        document.getElementById("translateForm").onsubmit = async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+            const res = await fetch('/translate', {
+                method: 'POST',
+                body: formData
+            });
+
+            const data = await res.json();
+            document.getElementById("translatedOutput").innerText = data.translated_text;
+        }
+    </script>
+
+</body>
+
+
+<div class="row">
+    <div class="col">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ url_for('library') }}">Library</a></li>
+                <li class="breadcrumb-item active">Read: {{ book.title }}</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-10 offset-md-1">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-book-half"></i> {{ book.title }}
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Read in Language</label>
+                    <div class="btn-group w-100 mb-3" role="group">
+                        <input type="radio" class="btn-check" name="readLanguage" id="readLangEn" value="English" checked>
+                        <label class="btn btn-outline-info" for="readLangEn">English</label>
+                        
+                        <input type="radio" class="btn-check" name="readLanguage" id="readLangHi" value="Hindi">
+                        <label class="btn btn-outline-info" for="readLangHi">Hindi</label>
+                        
+                        <input type="radio" class="btn-check" name="readLanguage" id="readLangTa" value="Tamil">
+                        <label class="btn btn-outline-info" for="readLangTa">Tamil</label>
+                    </div>
+                    <button class="btn btn-success w-100" id="playTtsBtn">
+                        <i class="bi bi-volume-up"></i> Listen to Book
+                    </button>
+                </div>
+
+                <div id="audioPlayerContainer" class="d-none mb-3">
+                    <audio id="audioPlayer" controls class="w-100"></audio>
+                </div>
+
+                <div id="loadingTts" class="d-none text-center mb-3">
+                    <div class="spinner-border text-success" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="text-muted">Generating audio...</p>
+                </div>
+
+                <div class="book-content">
+                    {% if book.content %}
+                        <div class="p-3 bg-light rounded" style="max-height: 600px; overflow-y: auto;">
+                            <pre style="white-space: pre-wrap; font-family: 'Georgia', serif; font-size: 1.1rem;">{{ book.content }}</pre>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-warning">
+                            <i class="bi bi-exclamation-triangle"></i> Unable to extract text content from this book.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" id="bookContent" value="{{ book.content[:2000] if book.content else '' }}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/read.js') }}"></script>
+{% endblock %}
